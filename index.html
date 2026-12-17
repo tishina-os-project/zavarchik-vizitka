@@ -1,448 +1,181 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="Автосервиз и пътна помощ „Тракия Ауто“ в Пазарджик. Надежден ремонт, диагностика и помощ на пътя — всеки ден.">
-  <title>Тракия Ауто | Автосервиз и пътна помощ в Пазарджик</title>
-  <link rel="preconnect" href="https://images.unsplash.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Метал Про — заваръчни услуги, метални конструкции и мобилен заварчик в Пазарджик и региона.">
+  <meta name="theme-color" content="#111210">
+  <title>Метал Про | Заваръчни услуги в Пазарджик</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: dark;
-      --ink: #0f172a;
-      --ink-soft: #151f32;
-      --panel: #182337;
-      --panel-light: #202c41;
-      --gold: #f59e0b;
-      --gold-light: #fbbf24;
-      --paper: #f8fafc;
-      --muted: #a6b0c1;
-      --line: rgba(255,255,255,.1);
-      --max: 1160px;
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; background: #111210; color: #f5f3ed; }
+    h1, h2, h3, .display { font-family: 'Oswald', sans-serif; }
+    .wrap { width: min(100% - 3rem, 1280px); margin-inline: auto; }
+    .eyebrow { color: #f69a35; font-size: .69rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; display: inline-block; vertical-align: middle; width: 25px; height: 2px; margin-right: 10px; background: #f69a35; }
+    .hero-image { background-image: linear-gradient(90deg, #111210 0%, rgba(17,18,16,.91) 25%, rgba(17,18,16,.4) 65%, rgba(17,18,16,.1) 100%), linear-gradient(0deg, #111210 0%, transparent 24%), url('https://images.unsplash.com/photo-1780701247776-13b32344e557?auto=format&fit=crop&w=2000&q=85'); background-size: cover; background-position: center; }
+    .service-card { transition: background .2s, transform .2s; }
+    .service-card:hover { background: #272722; transform: translateY(-4px); }
+    .gallery-image img { transition: transform .5s; }
+    .gallery-image:hover img { transform: scale(1.05); }
+    input, textarea { color: #f5f3ed; background: #181916; border: 1px solid #393a34; width: 100%; padding: 14px 15px; outline: none; }
+    input:focus, textarea:focus { border-color: #f69a35; }
+    input::placeholder, textarea::placeholder { color: #77786f; }
+    :focus-visible { outline: 2px solid #f69a35; outline-offset: 4px; }
+    @media (max-width: 767px) {
+      .hero-image { background-position: 63% center; background-image: linear-gradient(90deg, rgba(17,18,16,.96), rgba(17,18,16,.57)), linear-gradient(0deg, #111210, transparent 30%), url('https://images.unsplash.com/photo-1780701247776-13b32344e557?auto=format&fit=crop&w=1200&q=85'); }
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-    body {
-      margin: 0;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: var(--gold-light); font-size: .75rem; font-weight: 800;
-      letter-spacing: .16em; text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--gold); }
-    .section { padding: 88px 0; }
-    .section-heading { max-width: 650px; margin-bottom: 38px; }
-    .section-heading h2 {
-      margin: 12px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem);
-      letter-spacing: -.045em; line-height: 1.08;
-    }
-    .section-heading p { margin: 0; color: var(--muted); font-size: 1rem; }
-    .accent { color: var(--gold-light); }
-
-    .topbar {
-      position: absolute; z-index: 5; inset: 0 0 auto; border-bottom: 1px solid rgba(255,255,255,.12);
-      background: rgba(15,23,42,.35); backdrop-filter: blur(14px);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: .02em; }
-    .brand-mark {
-      display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px;
-      background: var(--gold); color: var(--ink);
-    }
-    .brand-mark svg { width: 25px; height: 25px; }
-    .brand small { display: block; color: #c4ccda; font-size: .62rem; font-weight: 650; letter-spacing: .15em; }
-    .nav-links { display: flex; align-items: center; gap: 27px; color: #e2e8f0; font-size: .86rem; font-weight: 650; }
-    .nav-links a:not(.nav-call):hover { color: var(--gold-light); }
-    .nav-call { padding: 10px 15px; border: 1px solid rgba(245,158,11,.6); border-radius: 999px; color: var(--gold-light); }
-    .menu-toggle {
-      display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px;
-      background: transparent; color: white; cursor: pointer;
-    }
-    .menu-toggle svg { width: 22px; height: 22px; }
-
-    .hero {
-      position: relative; display: flex; min-height: 690px; min-height: min(820px, 100svh);
-      align-items: center; overflow: hidden; isolation: isolate;
-      background: #101827 url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=2000&q=82") center 58% / cover no-repeat;
-    }
-    .hero::before {
-      position: absolute; z-index: -1; inset: 0; content: "";
-      background: linear-gradient(90deg, rgba(10,16,29,.97) 0%, rgba(10,16,29,.88) 43%, rgba(10,16,29,.44) 100%),
-        linear-gradient(0deg, rgba(10,16,29,.55), transparent 35%);
-    }
-    .hero-content { max-width: 720px; padding: 132px 0 82px; }
-    .status { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 24px; color: #d7deea; font-size: .85rem; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 5px rgba(74,222,128,.13); }
-    .hero h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 850; letter-spacing: -.065em; line-height: .99; }
-    .hero h1 span { color: var(--gold-light); }
-    .hero-copy { max-width: 550px; margin: 24px 0 30px; color: #d1d8e4; font-size: clamp(1rem, 2vw, 1.2rem); }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
-    .button {
-      display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 11px;
-      padding: 0 22px; border: 1px solid transparent; border-radius: 9px; font-weight: 800;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: var(--gold); color: #111827; box-shadow: 0 10px 30px rgba(245,158,11,.18); }
-    .button-primary:hover { background: var(--gold-light); }
-    .button-ghost { border-color: rgba(255,255,255,.28); color: white; }
-    .button-ghost:hover { border-color: var(--gold); }
-    .button svg { width: 20px; height: 20px; }
-    .hero-proof { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 42px; color: #d6deea; font-size: .82rem; }
-    .hero-proof strong { display: block; color: white; font-size: 1.25rem; }
-    .scroll-cue { position: absolute; right: max(20px, calc((100vw - var(--max))/2)); bottom: 32px; color: #c3ccda; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
-
-    .about { background: var(--paper); color: var(--ink); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 68px; }
-    .about .section-heading { margin-bottom: 0; }
-    .about .section-heading p { color: #596579; }
-    .about-visual { position: relative; min-height: 420px; }
-    .about-photo {
-      position: absolute; inset: 0 34px 28px 0; width: calc(100% - 34px); height: calc(100% - 28px);
-      border-radius: 18px; object-fit: cover; background: #202c41;
-    }
-    .experience-badge {
-      position: absolute; right: 0; bottom: 0; display: grid; width: 154px; height: 154px;
-      align-content: center; justify-items: center; border: 7px solid var(--paper); border-radius: 50%;
-      background: var(--gold); color: var(--ink); text-align: center;
-    }
-    .experience-badge strong { font-size: 2.5rem; line-height: 1; }
-    .experience-badge span { max-width: 98px; margin-top: 7px; font-size: .72rem; font-weight: 800; line-height: 1.25; }
-    .about-points { display: grid; gap: 17px; margin-top: 28px; }
-    .about-point { display: flex; gap: 13px; align-items: flex-start; }
-    .check {
-      flex: 0 0 26px; display: grid; width: 26px; height: 26px; place-items: center;
-      border-radius: 50%; background: #fff1d6; color: #a65d00;
-    }
-    .check svg { width: 15px; height: 15px; }
-    .about-point strong { display: block; margin-bottom: 2px; }
-    .about-point span { color: #687386; font-size: .9rem; }
-
-    .services { background: var(--ink); }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .service-card {
-      min-height: 230px; padding: 25px; border: 1px solid var(--line); border-radius: 14px;
-      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-      transition: border-color .2s ease, transform .2s ease;
-    }
-    .service-card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,.55); }
-    .service-icon {
-      display: grid; width: 48px; height: 48px; margin-bottom: 21px; place-items: center;
-      border: 1px solid rgba(245,158,11,.28); border-radius: 12px; background: rgba(245,158,11,.1); color: var(--gold-light);
-    }
-    .service-icon svg { width: 25px; height: 25px; }
-    .service-card h3 { margin: 0 0 7px; font-size: 1.12rem; }
-    .service-card p { margin: 0; color: var(--muted); font-size: .89rem; }
-    .service-price { display: block; margin-top: 17px; color: var(--gold-light); font-size: .85rem; font-weight: 800; }
-    .price-note { margin: 17px 0 0; color: #8793a7; font-size: .78rem; }
-
-    .gallery { background: #121c2e; }
-    .gallery-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 220px 200px; gap: 13px; }
-    .gallery-item { position: relative; overflow: hidden; border-radius: 13px; background: var(--panel); }
-    .gallery-item:first-child { grid-row: span 2; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
-    .gallery-item:hover img { transform: scale(1.045); }
-    .gallery-item::after { position: absolute; inset: 45% 0 0; content: ""; background: linear-gradient(transparent, rgba(9,14,24,.75)); pointer-events: none; }
-    .gallery-label { position: absolute; z-index: 1; right: 16px; bottom: 13px; left: 16px; font-size: .84rem; font-weight: 750; }
-    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 48px; }
-    .review { padding: 23px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.035); }
-    .stars { color: var(--gold-light); letter-spacing: .12em; }
-    .review blockquote { margin: 13px 0 20px; color: #d5dce7; font-size: .92rem; }
-    .reviewer { display: flex; align-items: center; gap: 11px; }
-    .avatar { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #344156; color: var(--gold-light); font-size: .78rem; font-weight: 800; }
-    .reviewer strong { display: block; font-size: .82rem; }
-    .reviewer span { color: #929db0; font-size: .72rem; }
-
-    .contact { background: var(--paper); color: var(--ink); }
-    .contact .section-heading p { color: #596579; }
-    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; }
-    .contact-details { display: grid; gap: 13px; }
-    .contact-card { display: flex; gap: 15px; padding: 18px; border: 1px solid #e3e7ed; border-radius: 12px; background: white; }
-    .contact-card .service-icon { flex: 0 0 44px; width: 44px; height: 44px; margin: 0; background: #fff5df; color: #a65d00; }
-    .contact-card .service-icon svg { width: 21px; height: 21px; }
-    .contact-card strong { display: block; margin: 1px 0 3px; font-size: .9rem; }
-    .contact-card p, .contact-card a { margin: 0; color: #606c7e; font-size: .88rem; }
-    .contact-card a:hover { color: #a65d00; }
-    .contact-form { padding: 27px; border-radius: 16px; background: #111b2d; color: white; }
-    .contact-form h3 { margin: 0 0 4px; font-size: 1.35rem; }
-    .contact-form > p { margin: 0 0 21px; color: #a6b0c1; font-size: .86rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .field { margin-bottom: 13px; }
-    .field label { display: block; margin-bottom: 6px; color: #dce3ed; font-size: .78rem; font-weight: 700; }
-    .field input, .field textarea {
-      width: 100%; padding: 12px 13px; border: 1px solid rgba(255,255,255,.15); border-radius: 8px;
-      outline: none; background: rgba(255,255,255,.055); color: white; font-size: .88rem;
-    }
-    .field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,158,11,.12); }
-    .field input::placeholder, .field textarea::placeholder { color: #7f8ba0; }
-    .field textarea { min-height: 96px; resize: vertical; }
-    .contact-form .button { width: 100%; cursor: pointer; }
-    .form-note { margin: 11px 0 0 !important; color: #94a0b2 !important; font-size: .72rem !important; }
-    .form-status { min-height: 1.4em; margin: 8px 0 0; color: var(--gold-light); font-size: .82rem; }
-
-    footer { padding: 24px 0; background: #0b1220; color: #98a3b5; font-size: .78rem; }
-    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-    .footer-brand { color: white; font-weight: 800; }
-    .footer-row p { margin: 4px 0 0; }
-    .back-top { color: var(--gold-light); }
-
-    @media (max-width: 860px) {
-      .nav-links { gap: 15px; font-size: .8rem; }
-      .about-grid { gap: 38px; }
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { gap: 30px; }
-    }
-    @media (max-width: 680px) {
-      .wrap { width: min(var(--max), calc(100% - 32px)); }
-      .section { padding: 68px 0; }
-      .topbar { background: rgba(15,23,42,.88); }
-      .nav { min-height: 68px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-links {
-        position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0;
-        padding: 8px 16px 16px; border-bottom: 1px solid var(--line); background: #101a2b;
-      }
-      .nav-links.is-open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 12px 8px; }
-      .nav-links .nav-call { align-self: flex-start; margin-top: 7px; padding: 9px 14px; }
-      .hero { min-height: 740px; min-height: 100svh; background-position: 58% center; }
-      .hero::before { background: linear-gradient(90deg, rgba(10,16,29,.93), rgba(10,16,29,.7)), linear-gradient(0deg, rgba(10,16,29,.45), transparent 50%); }
-      .hero-content { padding: 125px 0 75px; }
-      .hero h1 { font-size: clamp(2.8rem, 14vw, 4.7rem); }
-      .hero-proof { gap: 17px; margin-top: 32px; }
-      .hero-proof > div { min-width: 90px; }
-      .scroll-cue { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .about-visual { min-height: 330px; }
-      .experience-badge { width: 128px; height: 128px; border-width: 5px; }
-      .experience-badge strong { font-size: 2rem; }
-      .services-grid { grid-template-columns: 1fr; gap: 12px; }
-      .service-card { min-height: auto; padding: 21px; }
-      .service-icon { margin-bottom: 15px; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 160px 160px; }
-      .gallery-item:first-child { grid-row: auto; grid-column: span 2; }
-      .reviews { grid-template-columns: 1fr; gap: 11px; margin-top: 38px; }
-      .contact-grid { grid-template-columns: 1fr; gap: 26px; }
-      .contact-form { padding: 22px 18px; }
-    }
-    @media (max-width: 390px) {
-      .wrap { width: calc(100% - 28px); }
-      .hero-actions { align-items: stretch; flex-direction: column; }
-      .hero-actions .button { width: 100%; }
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .footer-row { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Основна навигация">
-      <a class="brand" href="#начало" aria-label="Тракия Ауто — начало">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13.5 5 8h14l2 5.5V19h-2v-2H5v2H3v-5.5Z"/><path d="M5 13h14M7 10.5h.01M17 10.5h.01M7 17v-2m10 2v-2"/></svg>
+  <header class="border-b border-white/10 bg-[#111210]">
+    <div class="wrap flex h-[82px] items-center justify-between gap-6">
+      <a href="#nachalo" class="flex items-center gap-3" aria-label="Метал Про — начало">
+        <span class="flex h-10 w-10 items-center justify-center bg-[#f69a35] text-[#17150f]">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20V4l8 9 8-9v16M4 20h16"/></svg>
         </span>
-        <span>ТРАКИЯ АУТО<small>СЕРВИЗ · ПЪТНА ПОМОЩ</small></span>
+        <span class="display text-[22px] font-semibold uppercase leading-none tracking-wide">Метал<span class="text-[#f69a35]">Про</span><span class="mt-1 block font-sans text-[8px] font-bold tracking-[.25em] text-[#999a90]">ЗАВАРЪЧНИ УСЛУГИ</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Отвори менюто" aria-expanded="false" aria-controls="nav-links">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#za-nas">За нас</a><a href="#uslugi">Услуги</a><a href="#galерия">Галерия и отзиви</a><a href="#kontakti">Контакти</a>
-        <a class="nav-call" href="tel:+359888123456">0888 123 456</a>
-      </div>
-    </nav>
+      <nav class="hidden items-center gap-8 text-[11px] font-bold uppercase tracking-[.1em] text-[#c5c5bd] lg:flex" aria-label="Основна навигация">
+        <a class="text-[#f69a35]" href="#nachalo">Начало</a><a class="hover:text-[#f69a35]" href="#za-nas">За нас</a><a class="hover:text-[#f69a35]" href="#uslugi">Услуги</a><a class="hover:text-[#f69a35]" href="#galeria">Галерия</a><a class="hover:text-[#f69a35]" href="#otzivi">Отзиви</a><a class="hover:text-[#f69a35]" href="#kontakt">Контакт</a>
+      </nav>
+      <a href="tel:+359888123456" class="hidden items-center gap-3 border border-white/20 px-5 py-3 text-xs font-extrabold tracking-wide transition hover:border-[#f69a35] sm:flex"><span class="text-[#f69a35]">☎</span> 0888 123 456</a>
+      <details class="relative lg:hidden">
+        <summary class="cursor-pointer list-none border border-white/20 px-4 py-2 text-sm font-bold" aria-label="Отвори менюто">☰ <span class="sr-only">Меню</span></summary>
+        <nav class="absolute right-0 top-full z-50 mt-2 flex w-52 flex-col border border-white/10 bg-[#1d1e1a] p-4 text-sm font-bold shadow-xl" aria-label="Мобилна навигация">
+          <a class="p-3 hover:text-[#f69a35]" href="#nachalo">Начало</a><a class="p-3 hover:text-[#f69a35]" href="#za-nas">За нас</a><a class="p-3 hover:text-[#f69a35]" href="#uslugi">Услуги</a><a class="p-3 hover:text-[#f69a35]" href="#galeria">Галерия</a><a class="p-3 hover:text-[#f69a35]" href="#otzivi">Отзиви</a><a class="p-3 hover:text-[#f69a35]" href="#kontakt">Контакт</a>
+        </nav>
+      </details>
+    </div>
   </header>
 
   <main>
-    <section class="hero" id="начало">
-      <div class="wrap">
-        <div class="hero-content">
-          <div class="status"><span class="status-dot"></span> На линия за пътна помощ — 24/7</div>
-          <h1>На пътя<br>сигурността<br>е <span>в наши ръце.</span></h1>
-          <p class="hero-copy">Професионален автосервиз и бърза пътна помощ в Пазарджик. Когато автомобилът има нужда от грижа — ние сме насреща.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="tel:+359888123456">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
-              Обади се: 0888 123 456
-            </a>
-            <a class="button button-ghost" href="#uslugi">Разгледай услугите</a>
-          </div>
-          <div class="hero-proof">
-            <div><strong>15+</strong> години опит</div>
-            <div><strong>24/7</strong> пътна помощ</div>
-            <div><strong>100%</strong> грижа за колата</div>
+    <section id="nachalo" class="hero-image relative overflow-hidden">
+      <div class="wrap relative flex min-h-[650px] items-center py-24 md:min-h-[690px]">
+        <div class="max-w-[720px]">
+          <p class="eyebrow mb-7">Заваръчни услуги · Пазарджик</p>
+          <h1 class="text-[clamp(3.8rem,8vw,7.3rem)] font-semibold uppercase leading-[.98] tracking-[-.025em]">Здраво.<br>Точно.<br><span class="text-[#f69a35]">Направено.</span></h1>
+          <p class="mt-7 max-w-[470px] text-sm leading-7 text-[#c1c1b9] md:text-base">От малкия ремонт до голямата конструкция — работим с метал, внимание към детайла и уважение към вашето време.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#kontakt" class="inline-flex items-center gap-8 bg-[#f69a35] px-7 py-4 text-xs font-extrabold uppercase tracking-[.08em] text-[#19160f] transition hover:bg-[#ffb15c]">Поискайте оферта <span class="text-lg leading-none">↗</span></a>
+            <a href="#uslugi" class="inline-flex items-center gap-8 border border-white/30 px-7 py-4 text-xs font-extrabold uppercase tracking-[.08em] transition hover:border-[#f69a35]">Нашите услуги <span class="text-lg leading-none">↓</span></a>
           </div>
         </div>
-      </div>
-      <a class="scroll-cue" href="#za-nas">Открийте повече ↓</a>
-    </section>
-
-    <section class="section about" id="za-nas">
-      <div class="wrap about-grid">
-        <div class="about-visual">
-          <img class="about-photo" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1100&q=78" alt="Механик извършва професионален ремонт в автосервиз" loading="lazy" decoding="async">
-          <div class="experience-badge"><strong>15+</strong><span>години опит и доверие</span></div>
-        </div>
-        <div class="section-heading">
-          <span class="eyebrow">За нас</span>
-          <h2>Автомобилът ви е в <span class="accent">добри ръце.</span></h2>
-          <p>В „Тракия Ауто“ съчетаваме опитни майстори, съвременна диагностика и отношение, на което можете да разчитате. Работим честно, обясняваме ясно и не правим компромис с качеството.</p>
-          <div class="about-points">
-            <div class="about-point"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Гаранция за качество</strong><span>Проверени части и гаранция за извършените ремонти.</span></div></div>
-            <div class="about-point"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Бързо и коректно обслужване</strong><span>Предварително съгласуваме работата и цената.</span></div></div>
-            <div class="about-point"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Екип, който е до вас</strong><span>Сервиз в Пазарджик и пътна помощ по всяко време.</span></div></div>
-          </div>
-        </div>
+        <div class="absolute bottom-8 right-0 hidden items-center gap-3 text-[10px] font-bold uppercase tracking-[.18em] text-white/60 md:flex"><span class="h-px w-12 bg-[#f69a35]"></span> Работа, която издържа</div>
       </div>
     </section>
 
-    <section class="section services" id="uslugi">
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Как помагаме</span>
-          <h2>Всичко необходимо за <span class="accent">спокоен път.</span></h2>
-          <p>От профилактиката до неочакваната повреда — получавате професионална грижа на едно място.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h4"/><path d="M7 3h10"/></svg></span>
-            <h3>Компютърна диагностика</h3><p>Бързо откриване на неизправности с модерна диагностична апаратура.</p><span class="service-price">от 40 лв.</span>
-          </article>
-          <article class="service-card">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Смяна на масло и филтри</h3><p>Профилактика с подходящи консумативи и проверка на основните системи.</p><span class="service-price">от 35 лв. + консумативи</span>
-          </article>
-          <article class="service-card">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m14.8 9.2-1.7 4-4 1.6 1.7-4 4-1.6Z"/></svg></span>
-            <h3>Ремонт на ходова част</h3><p>Преглед и ремонт на окачване, спирачна система и кормилни механизми.</p><span class="service-price">след оглед</span>
-          </article>
-          <article class="service-card">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3v3m10-3v3M5 8h14v12H5z"/><path d="M8 12h3v3H8zm6 0h2m-2 3h2"/></svg></span>
-            <h3>Автоелектроника</h3><p>Проверка и ремонт на електрически системи, акумулатори и стартери.</p><span class="service-price">от 30 лв.</span>
-          </article>
-          <article class="service-card">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14h18l-2-5H5l-2 5Zm2 0v4h2v-2h10v2h2v-4"/><circle cx="7" cy="16" r="1"/><circle cx="17" cy="16" r="1"/></svg></span>
-            <h3>Пътна помощ 24/7</h3><p>Реагираме при повреда или инцидент в Пазарджик и района.</p><span class="service-price">от 50 лв. в града</span>
-          </article>
-          <article class="service-card">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.2 5 5.5.6-4.1 3.7 1.1 5.4-4.7-2.8-4.7 2.8 1.1-5.4-4.1-3.7 5.5-.6L12 3Z"/></svg></span>
-            <h3>Подготовка за преглед</h3><p>Проверка на автомобила и отстраняване на често срещани забележки.</p><span class="service-price">от 25 лв.</span>
-          </article>
-        </div>
-        <p class="price-note">Посочените цени са примерни и не включват резервни части. Крайната цена се уточнява след оглед.</p>
+    <div class="border-y border-white/10 bg-[#1b1c18]">
+      <div class="wrap grid gap-5 py-6 text-xs font-bold uppercase tracking-[.1em] text-[#d3d3ca] sm:grid-cols-3 sm:gap-0">
+        <div class="flex items-center gap-3"><span class="text-lg text-[#f69a35]">✳</span> Изработка по поръчка</div>
+        <div class="flex items-center gap-3 sm:justify-center"><span class="text-lg text-[#f69a35]">✳</span> Мобилни услуги на адрес</div>
+        <div class="flex items-center gap-3 sm:justify-end"><span class="text-lg text-[#f69a35]">✳</span> Пазарджик и региона</div>
+      </div>
+    </div>
+
+    <section id="za-nas" class="wrap grid gap-12 py-24 md:grid-cols-2 md:items-center md:gap-20 md:py-32">
+      <div class="relative">
+        <div class="absolute -left-3 -top-3 h-24 w-24 border-l-2 border-t-2 border-[#f69a35]"></div>
+        <img src="https://images.unsplash.com/photo-1641233557261-376743393869?auto=format&fit=crop&w=1000&q=80" alt="Заварчик с предпазна маска работи върху метал" class="h-[380px] w-full object-cover md:h-[480px]" loading="lazy">
+        <div class="absolute -bottom-5 right-0 bg-[#f69a35] px-7 py-5 text-[#17150f]"><span class="display block text-3xl font-semibold uppercase">Метал Про</span><span class="text-[10px] font-extrabold uppercase tracking-[.16em]">Пазарджик, България</span></div>
+      </div>
+      <div>
+        <p class="eyebrow">За нас</p>
+        <h2 class="mt-5 text-4xl font-semibold uppercase leading-[1.1] md:text-5xl">Добрата работа<br>си личи <span class="text-[#f69a35]">в детайла.</span></h2>
+        <p class="mt-6 text-sm leading-7 text-[#a9aaa1]">В Метал Про вярваме, че всяка здрава конструкция започва с добър разговор. Изслушваме идеята ви, обсъждаме възможностите и подхождаме с грижа към всеки детайл.</p>
+        <p class="mt-4 text-sm leading-7 text-[#a9aaa1]">Изработваме, ремонтираме и заваряваме за дома, бизнеса и стопанството — в Пазарджик и околността.</p>
+        <a href="tel:+359888123456" class="mt-8 inline-flex items-center gap-4 text-xs font-extrabold uppercase tracking-[.1em] text-[#f69a35]">Нека поговорим <span class="text-xl">↗</span></a>
       </div>
     </section>
 
-    <section class="section gallery" id="galерия">
+    <section id="uslugi" class="bg-[#1b1c18] py-24 md:py-28">
       <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Нашата работа</span>
-          <h2>Грижа, която си <span class="accent">личи.</span></h2>
-          <p>Добрата работа се познава по спокойствието, с което отново поемате на път.</p>
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
+          <div><p class="eyebrow">Какво правим</p><h2 class="mt-4 text-4xl font-semibold uppercase md:text-5xl">Услуги за всяка <span class="text-[#f69a35]">задача.</span></h2></div>
+          <p class="max-w-[300px] text-sm leading-6 text-[#a9aaa1]">Практични решения от метал — съобразени с вашия проект и нужди.</p>
         </div>
-        <div class="gallery-grid">
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=76" alt="Автомобил в сервиз за професионален преглед" loading="lazy" decoding="async"><figcaption class="gallery-label">Професионална грижа за автомобила</figcaption></figure>
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=74" alt="Модерно оборудване в автосервиз" loading="lazy" decoding="async"><figcaption class="gallery-label">Съвременно оборудване</figcaption></figure>
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=74" alt="Автомобил, готов за път" loading="lazy" decoding="async"><figcaption class="gallery-label">Готови за път</figcaption></figure>
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=700&q=74" alt="Механик работи по автомобил" loading="lazy" decoding="async"><figcaption class="gallery-label">Опитни механици</figcaption></figure>
-          <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=74" alt="Работен процес в автосервиза" loading="lazy" decoding="async"><figcaption class="gallery-label">Внимание към детайла</figcaption></figure>
+        <div class="grid gap-px bg-[#3a3b34] sm:grid-cols-2 lg:grid-cols-3">
+          <article class="service-card bg-[#22231e] p-8"><div class="flex items-center justify-between"><span class="text-3xl text-[#f69a35]">▥</span><span class="display text-sm text-[#77786e]">01</span></div><h3 class="mt-8 text-2xl uppercase">Огради и порти</h3><p class="mt-3 min-h-[48px] text-sm leading-6 text-[#a9aaa1]">Здрави решения за сигурност и завършен вид на вашия имот.</p><p class="mt-6 border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-wide text-[#f69a35]">Примерно от 120 лв. / л.м.</p></article>
+          <article class="service-card bg-[#22231e] p-8"><div class="flex items-center justify-between"><span class="text-3xl text-[#f69a35]">⌂</span><span class="display text-sm text-[#77786e]">02</span></div><h3 class="mt-8 text-2xl uppercase">Навеси</h3><p class="mt-3 min-h-[48px] text-sm leading-6 text-[#a9aaa1]">Метални конструкции за двор, автомобил или работно пространство.</p><p class="mt-6 border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-wide text-[#f69a35]">Примерно от 180 лв. / кв.м.</p></article>
+          <article class="service-card bg-[#22231e] p-8"><div class="flex items-center justify-between"><span class="text-3xl text-[#f69a35]">✳</span><span class="display text-sm text-[#77786e]">03</span></div><h3 class="mt-8 text-2xl uppercase">Заваряване с аргон TIG</h3><p class="mt-3 min-h-[48px] text-sm leading-6 text-[#a9aaa1]">Прецизно заваряване, когато чистият и фин шев е от значение.</p><p class="mt-6 border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-wide text-[#f69a35]">Примерно от 50 лв.</p></article>
+          <article class="service-card bg-[#22231e] p-8"><div class="flex items-center justify-between"><span class="text-3xl text-[#f69a35]">⌁</span><span class="display text-sm text-[#77786e]">04</span></div><h3 class="mt-8 text-2xl uppercase">Мобилен заварчик</h3><p class="mt-3 min-h-[48px] text-sm leading-6 text-[#a9aaa1]">Заваряване на адрес, когато детайлът няма как да дойде при нас.</p><p class="mt-6 border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-wide text-[#f69a35]">Примерно от 80 лв. / посещение</p></article>
+          <article class="service-card bg-[#22231e] p-8"><div class="flex items-center justify-between"><span class="text-3xl text-[#f69a35]">⚙</span><span class="display text-sm text-[#77786e]">05</span></div><h3 class="mt-8 text-2xl uppercase">Авто и агро ремонти</h3><p class="mt-3 min-h-[48px] text-sm leading-6 text-[#a9aaa1]">Заваръчни ремонти на метални детайли по автомобили и техника.</p><p class="mt-6 border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-wide text-[#f69a35]">Примерно от 60 лв.</p></article>
+          <article class="service-card bg-[#22231e] p-8"><div class="flex items-center justify-between"><span class="text-3xl text-[#f69a35]">▦</span><span class="display text-sm text-[#77786e]">06</span></div><h3 class="mt-8 text-2xl uppercase">Решетки</h3><p class="mt-3 min-h-[48px] text-sm leading-6 text-[#a9aaa1]">Решетки по размер за прозорци, врати и други пространства.</p><p class="mt-6 border-t border-white/10 pt-5 text-xs font-bold uppercase tracking-wide text-[#f69a35]">Примерно от 140 лв. / кв.м.</p></article>
         </div>
-        <div class="reviews" aria-label="Отзиви от клиенти">
-          <article class="review"><div class="stars" aria-label="5 от 5 звезди">★★★★★</div><blockquote>„Останах на пътя късно вечерта. Дойдоха бързо и ме прибраха до сервиза — истински професионалисти!“</blockquote><div class="reviewer"><span class="avatar">ГП</span><div><strong>Георги Петров</strong><span>Пазарджик</span></div></div></article>
-          <article class="review"><div class="stars" aria-label="5 от 5 звезди">★★★★★</div><blockquote>„Коректни, обясниха ми всичко предварително и ремонтът беше готов навреме. Препоръчвам!“</blockquote><div class="reviewer"><span class="avatar">МД</span><div><strong>Мария Димитрова</strong><span>Редовен клиент</span></div></div></article>
-          <article class="review"><div class="stars" aria-label="5 от 5 звезди">★★★★★</div><blockquote>„Най-накрая сервиз, в който отношението и качеството вървят ръка за ръка. Благодаря на целия екип.“</blockquote><div class="reviewer"><span class="avatar">НК</span><div><strong>Николай Колев</strong><span>Пазарджик</span></div></div></article>
+        <p class="mt-6 text-xs leading-6 text-[#92938a]">* Цените са примерни. Крайната оферта зависи от размерите, материалите и сложността на проекта.</p>
+      </div>
+    </section>
+
+    <section id="galeria" class="wrap py-24 md:py-28">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p class="eyebrow">В кадър</p><h2 class="mt-4 text-4xl font-semibold uppercase md:text-5xl">Искрата зад <span class="text-[#f69a35]">работата.</span></h2></div><p class="max-w-[310px] text-sm leading-6 text-[#a9aaa1]">Поглед отблизо към занаята, прецизността и силата на метала.</p></div>
+      <div class="grid h-auto gap-3 md:h-[440px] md:grid-cols-2">
+        <a class="gallery-image relative block h-[300px] overflow-hidden md:h-full" href="https://unsplash.com/photos/a-welder-working-with-bright-sparks-in-a-dark-environment-vEMA3onYrFs" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1780701247776-13b32344e557?auto=format&fit=crop&w=1100&q=80" alt="Заварчик работи сред ярки искри" class="h-full w-full object-cover" loading="lazy"><span class="absolute bottom-4 left-4 bg-[#111210]/80 px-3 py-2 text-[10px] font-bold uppercase tracking-widest">Занаят и прецизност ↗</span></a>
+        <div class="grid grid-cols-2 gap-3">
+          <a class="gallery-image relative block h-[220px] overflow-hidden md:h-full" href="https://unsplash.com/photos/welder-in-protective-gear-creates-bright-sparks-during-metalwork-3Yx-UcFIsCU" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1780701247731-907ff8ef06af?auto=format&fit=crop&w=650&q=80" alt="Заварчик със защитно оборудване обработва метал" class="h-full w-full object-cover" loading="lazy"><span class="absolute bottom-4 left-4 bg-[#111210]/80 px-3 py-2 text-[10px] font-bold uppercase tracking-widest">В действие ↗</span></a>
+          <a class="gallery-image relative block h-[220px] overflow-hidden md:h-full" href="https://unsplash.com/photos/industrial-structure-with-metal-beams-and-platforms-qzpUTG54IG0" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1755355634733-dd7552d4c353?auto=format&fit=crop&w=650&q=80" alt="Индустриална конструкция с метални греди и платформи" class="h-full w-full object-cover" loading="lazy"><span class="absolute bottom-4 left-4 bg-[#111210]/80 px-3 py-2 text-[10px] font-bold uppercase tracking-widest">Метални конструкции ↗</span></a>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-[#92938a]">Илюстративни снимки от Unsplash: Salvador Escalante, Alina Belogolova и tommao wang.</p>
+    </section>
+
+    <section id="otzivi" class="bg-[#1b1c18] py-24 md:py-28">
+      <div class="wrap">
+        <p class="eyebrow">Думи от клиентите</p><h2 class="mt-4 text-4xl font-semibold uppercase md:text-5xl">Доверието се <span class="text-[#f69a35]">заслужава.</span></h2>
+        <p class="mt-4 text-xs text-[#92938a]">Примерни отзиви, представени с илюстративна цел.</p>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <blockquote class="border border-white/10 bg-[#22231e] p-8"><div class="tracking-[.2em] text-[#f69a35]" aria-label="5 от 5 звезди">★★★★★</div><p class="mt-6 text-sm leading-7 text-[#d3d3cb]">„Портата се получи точно както си я представяхме. Коректно отношение и внимание към детайла.“</p><footer class="mt-8 border-t border-white/10 pt-5 text-xs font-extrabold uppercase tracking-wide">Иван П. <span class="ml-2 font-normal text-[#92938a]">/ Пазарджик</span></footer></blockquote>
+          <blockquote class="border border-white/10 bg-[#22231e] p-8"><div class="tracking-[.2em] text-[#f69a35]" aria-label="5 от 5 звезди">★★★★★</div><p class="mt-6 text-sm leading-7 text-[#d3d3cb]">„Имах нужда от заварка на място. Разбрахме се лесно и ремонтът беше направен старателно.“</p><footer class="mt-8 border-t border-white/10 pt-5 text-xs font-extrabold uppercase tracking-wide">Георги Д. <span class="ml-2 font-normal text-[#92938a]">/ Пазарджик</span></footer></blockquote>
+          <blockquote class="border border-white/10 bg-[#22231e] p-8"><div class="tracking-[.2em] text-[#f69a35]" aria-label="5 от 5 звезди">★★★★★</div><p class="mt-6 text-sm leading-7 text-[#d3d3cb]">„Навесът стана здрав и добре завършен. Получихме решение, съобразено с двора ни.“</p><footer class="mt-8 border-t border-white/10 pt-5 text-xs font-extrabold uppercase tracking-wide">Мария К. <span class="ml-2 font-normal text-[#92938a]">/ Пазарджик</span></footer></blockquote>
         </div>
       </div>
     </section>
 
-    <section class="section contact" id="kontakti">
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="eyebrow">Свържете се с нас</span>
-          <h2>Насреща сме — <span class="accent">винаги.</span></h2>
-          <p>Обадете се за час или ни изпратете запитване. При спешен случай позвънете директно.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-details">
-            <div class="contact-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/></svg></span><div><strong>Телефон</strong><a href="tel:+359888123456">0888 123 456</a></div></div>
-            <div class="contact-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Работно време</strong><p>Сервиз: Пн–Пт, 08:30–18:00 · Сб, 09:00–14:00<br>Пътна помощ: денонощно, всеки ден</p></div></div>
-            <div class="contact-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong>Адрес</strong><p>ул. „Индустриална“ 12, Пазарджик</p></div></div>
-          </div>
-          <form class="contact-form" id="contact-form">
-            <h3>Изпратете запитване</h3>
-            <p>Оставете телефон и ще се свържем с вас.</p>
-            <div class="form-row">
-              <div class="field"><label for="name">Вашето име</label><input id="name" name="name" type="text" placeholder="Напр. Иван Иванов" autocomplete="name" required></div>
-              <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="08xx xxx xxx" autocomplete="tel" required></div>
-            </div>
-            <div class="field"><label for="message">С какво можем да помогнем?</label><textarea id="message" name="message" placeholder="Опишете накратко проблема или услугата..." required></textarea></div>
-            <button class="button button-primary" type="submit">Подгответе запитване</button>
-            <p class="form-note">Демонстрационна форма — ще се отвори приложението ви за електронна поща.</p>
-            <p class="form-status" id="form-status" aria-live="polite"></p>
-          </form>
+    <section id="kontakt" class="wrap grid gap-12 py-24 md:grid-cols-2 md:gap-24 md:py-32">
+      <div>
+        <p class="eyebrow">Свържете се с нас</p>
+        <h2 class="mt-4 text-4xl font-semibold uppercase leading-tight md:text-6xl">Имате идея?<br><span class="text-[#f69a35]">Да я направим.</span></h2>
+        <p class="mt-6 max-w-md text-sm leading-7 text-[#a9aaa1]">Разкажете ни за вашия проект. Ще обсъдим детайлите и подходящото решение за вас.</p>
+        <div class="mt-10 space-y-6">
+          <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#92938a]">Обадете ни се</p><a class="display mt-2 block text-3xl text-[#f5f3ed] hover:text-[#f69a35]" href="tel:+359888123456">0888 123 456 ↗</a></div>
+          <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#92938a]">Работим в</p><p class="mt-2 text-sm font-bold">Пазарджик и региона</p></div>
         </div>
       </div>
+      <form id="contact-form" class="space-y-5 border border-white/10 bg-[#1b1c18] p-6 md:p-9">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block text-xs font-bold text-[#d8d8d0]">Вашето име <input class="mt-2" name="name" type="text" autocomplete="name" placeholder="Име и фамилия" required></label>
+          <label class="block text-xs font-bold text-[#d8d8d0]">Телефон за връзка <input class="mt-2" name="phone" type="tel" autocomplete="tel" placeholder="0888 000 000" required></label>
+        </div>
+        <label class="block text-xs font-bold text-[#d8d8d0]">Имейл на получателя <input class="mt-2" name="recipient" type="email" placeholder="Въведете имейла на Метал Про" required></label>
+        <p class="text-xs leading-5 text-[#aaa99f]">Имейл адресът на Метал Про не е предоставен. Въведете го, ако го знаете, или се свържете с нас по телефона.</p>
+        <label class="block text-xs font-bold text-[#d8d8d0]">Вашето съобщение <textarea class="mt-2 min-h-[120px] resize-y" name="message" placeholder="Опишете накратко вашия проект..." required></textarea></label>
+        <button type="submit" class="flex w-full items-center justify-between bg-[#f69a35] px-6 py-4 text-xs font-extrabold uppercase tracking-[.08em] text-[#19160f] transition hover:bg-[#ffb15c]">Отворете имейл приложението <span class="text-lg leading-none">↗</span></button>
+        <p class="text-xs leading-5 text-[#92938a]">Ще се отвори вашето имейл приложение с попълнено съобщение. Прегледайте го и го изпратете оттам.</p>
+      </form>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <div><div class="footer-brand">ТРАКИЯ АУТО</div><p>Автосервиз и пътна помощ · Пазарджик</p></div>
-      <span>© <span id="year">2026</span> Тракия Ауто. Примерен демонстрационен сайт.</span>
-      <a class="back-top" href="#начало">Към началото ↑</a>
+  <footer class="border-t border-white/10 bg-[#191a16]">
+    <div class="wrap flex flex-col gap-5 py-8 text-xs text-[#92938a] sm:flex-row sm:items-center sm:justify-between">
+      <a href="#nachalo" class="display text-xl font-semibold uppercase text-[#f5f3ed]">Метал<span class="text-[#f69a35]">Про</span></a>
+      <p>Заваръчни услуги · Пазарджик</p>
+      <a href="#nachalo" class="font-bold uppercase tracking-wider hover:text-[#f69a35]">Обратно нагоре ↑</a>
     </div>
   </footer>
-
   <script>
-    const menuButton = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Отвори менюто" : "Затвори менюто");
-      navLinks.classList.toggle("is-open", !isOpen);
-    });
-
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        navLinks.classList.remove("is-open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Отвори менюто");
-      }
-    });
-
-    document.querySelector("#year").textContent = new Date().getFullYear();
-
-    document.querySelector("#contact-form").addEventListener("submit", (event) => {
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
       event.preventDefault();
-      const form = event.currentTarget;
-      if (!form.reportValidity()) return;
-
-      const data = new FormData(form);
-      const subject = encodeURIComponent("Запитване от " + data.get("name") + " — Тракия Ауто");
-      const body = encodeURIComponent(
-        "Име: " + data.get("name") + "\nТелефон: " + data.get("phone") +
-        "\n\nЗапитване:\n" + data.get("message")
-      );
-      document.querySelector("#form-status").textContent = "Отваряме приложението за електронна поща…";
-      window.location.href = "mailto:info@trakia-auto.bg?subject=" + subject + "&body=" + body;
+      const data = new FormData(event.currentTarget);
+      const subject = 'Запитване за заваръчни услуги';
+      const body = `Име: ${data.get('name')}\r\nТелефон: ${data.get('phone')}\r\n\r\n${data.get('message')}`;
+      window.location.href = `mailto:${encodeURIComponent(data.get('recipient').trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+    document.querySelectorAll('details nav a').forEach(function (link) {
+      link.addEventListener('click', function () { link.closest('details').removeAttribute('open'); });
     });
   </script>
 </body>
